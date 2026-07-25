@@ -1,0 +1,178 @@
+<main class="app-shell">
+  <div class="ambient ambient-top"></div>
+  <div class="ambient ambient-bottom"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TxnIQ home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>TxnIQ</span>
+    </a>
+    <a class="help-link" href="mailto:support@txniq.com">Need help?</a>
+  </header>
+
+  <section class="auth-layout" id="top">
+    <div class="intro-panel">
+      <span class="eyebrow"
+        ><span class="status-dot"></span> Financial intelligence,
+        simplified</span
+      >
+      <h1>Clarity for every<br /><em>transaction.</em></h1>
+      <p>
+        One calm place to understand your money, spot what matters, and make
+        confident next moves.
+      </p>
+
+      <mat-card class="signal-card" aria-hidden="true">
+        <mat-card-content>
+          <div class="signal-card-head">
+            <span>MONTHLY OVERVIEW</span
+            ><span class="live-chip"><i></i> Live</span>
+          </div>
+          <div class="signal-amount">₹ 25,08,420<span>.05</span></div>
+          <div class="signal-trend">
+            <span>↗ 12.4%</span><span>vs. last month</span>
+          </div>
+          <div class="chart">
+            <i style="height: 25%"></i><i style="height: 42%"></i
+            ><i style="height: 34%"></i><i style="height: 58%"></i
+            ><i style="height: 49%"></i> <i style="height: 70%"></i
+            ><i style="height: 64%"></i><i style="height: 91%"></i
+            ><i style="height: 78%"></i><i style="height: 100%"></i>
+          </div>
+        </mat-card-content>
+      </mat-card>
+      <div class="member-note">
+        <span class="avatars"><b>J</b><b>M</b><b>A</b></span
+        ><span>Trusted by people building better money habits.</span>
+      </div>
+    </div>
+
+    <div class="form-panel">
+      <div class="form-content">
+        <span class="mobile-kicker">WELCOME TO TXNIQ</span>
+        <h2>Welcome back</h2>
+        <p class="form-subtitle">
+          Sign in to continue to your financial workspace.
+        </p>
+
+        <button
+          mat-stroked-button
+          type="button"
+          class="google-button"
+          (click)="continueWithGoogle()"
+          [disabled]="isGoogleLoading()"
+        >
+          @if (isGoogleLoading()) {
+            <mat-progress-spinner
+              class="button-spinner"
+              mode="indeterminate"
+              [diameter]="18"
+              [strokeWidth]="3"
+              aria-hidden="true"
+            ></mat-progress-spinner>
+            <span>Connecting to Google…</span>
+          } @else {
+            <fa-icon
+              class="google-icon"
+              [icon]="faGoogle"
+              aria-hidden="true"
+            ></fa-icon>
+            <span>Continue with Google</span>
+          }
+        </button>
+
+        <div class="divider">
+          <mat-divider></mat-divider><span>or continue with email</span
+          ><mat-divider></mat-divider>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+          <mat-form-field
+            appearance="outline"
+            subscriptSizing="dynamic"
+            class="auth-field"
+          >
+            <mat-label>Email address</mat-label>
+            <input
+              matInput
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              formControlName="email"
+            />
+            @if (
+              loginForm.controls.email.invalid &&
+              loginForm.controls.email.touched
+            ) {
+              <mat-error>Enter a valid email address.</mat-error>
+            }
+          </mat-form-field>
+
+          <div class="password-label">
+            <span>Password</span><a href="#reset">Forgot password?</a>
+          </div>
+          <mat-form-field
+            appearance="outline"
+            subscriptSizing="dynamic"
+            class="auth-field"
+          >
+            <mat-label>Password</mat-label>
+            <input
+              matInput
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              formControlName="password"
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="togglePassword()"
+              [attr.aria-label]="
+                showPassword() ? 'Hide password' : 'Show password'
+              "
+            >
+              <fa-icon
+                [icon]="showPassword() ? faEyeSlash : faEye"
+                aria-hidden="true"
+              ></fa-icon>
+            </button>
+            @if (
+              loginForm.controls.password.invalid &&
+              loginForm.controls.password.touched
+            ) {
+              <mat-error>Password is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-checkbox
+            class="checkbox-row"
+            color="primary"
+            formControlName="keepSignedIn"
+            >Keep me signed in for 30 days</mat-checkbox
+          >
+          <button
+            mat-flat-button
+            class="primary-button"
+            type="submit"
+            [disabled]="isSubmitting()"
+          >
+            {{ isSubmitting() ? "Signing in…" : "Sign in" }}
+            <fa-icon [icon]="faArrowRight" aria-hidden="true"></fa-icon>
+          </button>
+        </form>
+
+        <p class="signup-note">
+          New to TxnIQ? <a href="#create-account">Create an account</a>
+        </p>
+      </div>
+      <footer>
+        <span>© 2026 TxnIQ</span
+        ><span><a href="#privacy">Privacy</a><a href="#terms">Terms</a></span>
+      </footer>
+    </div>
+  </section>
+</main>
